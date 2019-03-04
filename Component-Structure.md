@@ -29,9 +29,7 @@ Elements are the composite part of the block that cannot be used separately from
 If section of code can be resused and does not depends on other page components. 
 
 **Create an element**
-If section of code cannot be used separately without the block (parent entity).
-
-
+If section of code cannot be used separately without the block (parent entity)
 
 
 Take the following example for our we are currently handling styling:
@@ -106,9 +104,30 @@ class SectionContainer extends Component {
 ``` 
 We've now separated the logic between managing and fetching data where our component now cares about data fetching, and now have a smaller components of `Section` and `SectionItem`, where the concern of fetching and passing data in the right format is separated. 
 
-### Organizing our project with a modular approach 
-- The next problem is how to organize a project structure 
+# Organizing our project with a modular approach 
+- To define a project structure, here are a few things to take into account.   
 
+### Scalable and modular architecture for css is a style.
+Scalable css follows these 5 categories:
+```
+1. Base: Contains all general rules.
+2. Layout: Define structural properties and sections of content (header, sidebar, content)
+3. Module: Subcategories for various logical blocks of UI.
+4. State: Defines modifier classes to indicate element states.
+5. Theme: Contains color, font, and other cosmetic aspects that may be modifiable. 
+```
+
+This separation is easy to achieve using styled-components. Let's bring styled-components together with these principles. 
+
+
+# Presentational/Container architecture 
+Presentational Components 
+- Should not care about dependencies 
+- They receive props, data, and render them accordingly. 
+
+Container Components
+- These are aware of data architecture. (state, redux, flux)
+- Not responsible for data is displayed 
 
 
 
@@ -157,12 +176,14 @@ We've now separated the logic between managing and fetching data where our compo
 
 
 References
+https://www.toptal.com/javascript/styled-components-library
+https://www.sitepoint.com/bem-smacss-advice-from-developers/
 https://medium.com/styled-components/component-folder-pattern-ee42df37ec68
 https://en.bem.info/methodology/js/
 https://en.bem.info/methodology/js/#oop-principles-in-javascript-for-bem
 https://en.bem.info/methodology/block-modification/
 https://tech.decisiv.com/structuring-our-styled-components-part-i-2bf21fa64b28
 https://www.smashingmagazine.com/2018/06/bem-for-beginners/
-https://github.com/laujonat/reactomikit
+https://github.com/carlosepp/reactomikit/
 https://medium.com/fed-or-dead/battling-bem-5-common-problems-and-how-to-avoid-them-5bbd23dee319
 
