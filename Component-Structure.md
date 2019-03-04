@@ -105,9 +105,9 @@ class SectionContainer extends Component {
 We've now separated the logic between managing and fetching data where our component now cares about data fetching, and now have a smaller components of `Section` and `SectionItem`, where the concern of fetching and passing data in the right format is separated. 
 
 # Organizing our project with a modular approach 
-- To define a project structure, here are a few things to take into account.   
+- The approach for a project structure takes the following into account. 
 
-### Scalable and modular architecture for css is a style.
+### SMACSS Principles 
 Scalable css follows these 5 categories:
 ```
 1. Base: Contains all general rules.
@@ -129,12 +129,28 @@ Container Components
 - These are aware of data architecture. (state, redux, flux)
 - Not responsible for data is displayed 
 
+```
+/ assets
+- These are static served files such as images, svg files
+/ components
+- These are reusable components organized by feature. These are the blocks necessary for composition. 
+/ shared
+- Any commonalities among components can be separated here. This may included buttons, utility functions. 
+/ styles
+- Purpose is to keep all styles organized in a single directory.  If you want to add any custom attributes, look here first, and use the Theme Provider to bring in the attribute.
+/theme
+- Unified theming export file.
+/views
+- Composition layer. Can be divided between presentational and container components. 
+App
 
+```
 
 ## Trade-offs
 - Learning to navigate this project structure will have a learning curve. 
 
 ### Theme Provider 
+- 
 
 
 
