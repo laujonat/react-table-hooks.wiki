@@ -110,6 +110,11 @@ We've now separated the logic between managing and fetching data where our compo
 - The next problem is how to organize a project structure 
 
 
+
+
+## Trade-offs
+- Learning to navigate this project structure will have a learning curve. 
+
 ### Theme Provider 
 
 
@@ -152,7 +157,7 @@ We've now separated the logic between managing and fetching data where our compo
 
 
 References
-
+https://medium.com/styled-components/component-folder-pattern-ee42df37ec68
 https://en.bem.info/methodology/js/
 https://en.bem.info/methodology/js/#oop-principles-in-javascript-for-bem
 https://en.bem.info/methodology/block-modification/
