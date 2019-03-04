@@ -1,16 +1,38 @@
 # Component approach 
 
-**Current:** BEM naming convention + CSS/SCSS styling. We are using the concept of DOM elements to describe the functionality and behaviors of the component. 
+## Premise 
+**Our current styling convention** 
+- BEM naming convention + CSS/SCSS styling. We are using the concept of DOM elements to describe the functionality and behaviors of the component. 
 
-**Problem:** How do we make components reusable without adding complexity into current components? We have encountered a problem handling class specificity when manually defining class names. Class naming is often subjective between developers and requires a strict level of team adaptation and subject to interpretation.  This often leads to code that is not DRY and the markup becomes bloated. 
+**What we want to solve** 
+- How do we make components reusable without adding complexity into current components? 
+- Best practice to handle class specificity as classes become bloated and often have to overwrite global styles. 
+- Naming convention is unclear. Class naming is often subjective between developers and requires a strict level of team adaptation and subject to interpretation.  
+- How can we keep our code DRY without adding extra layers of complexity? 
 
-**Solution:** BEM Javascript component approach with an OOP approach. 
+In a BEM project, the team operates in terms of blocks, elements, and modifiers as a BEM Tree.  
 
-In a BEM project, the team operates in terms of blocks, elements, and modifiers as a BEM Tree.  Now, we have the ability to avoid describing a class in DOM elements, rather we can utilize an abstraction of the a tree of components.
+# Principles behind BEM.   
 
-# Best Practices
-- Small, focused components
-- Use container components 
+## Modifiers
+Modifiers will be used to express the logic of a block or element, in the same we have used modifiers to define an appearance for a certain state. Answers “What size, theme?”
+
+## Blocks 
+Blocks are functional independent components that are meant to be reused. Should answer the “What is it?” question.  This would be equivalent to the class in HTML blocks. Using modifiers, the state of blocks can be set or removed. 
+
+## Elements 
+Elements are the composite part of the block that cannot be used separately from the block.  It answers the question “What is this?” 
+
+### “Is this a block or an element?” 
+
+**Create a block**
+If section of code can be resused and does not depends on other page components. 
+
+**Create an element**
+If section of code cannot be used separately without the block (parent entity).
+
+
+
 
 Take the following example for our we are currently handling styling:
 ```js
@@ -50,6 +72,13 @@ Here, a component somewhere in an application is responsible for fetching data f
 
 Our component cares about two things: managing and fetching data, in addition to styling. (breaks Single Responsibility Principle)
 
+# Solution
+- BEM Javascript component approach with an OOP approach. We have the ability to avoid describing a class in DOM elements, rather we can utilize an abstraction of the a tree of **components**.
+
+# Best Practices
+- Small, focused components
+- Use container components 
+
 To avoid such implementation details, a container and component approach has brought in the use of `Styled Components`.  A common practice is to have a component such as the following: 
 
 Here is a component example: 
@@ -76,25 +105,6 @@ class SectionContainer extends Component {
 ``` 
 We've now separated the logic between managing and fetching data where our component now cares about data fetching, and now have a smaller components of `Section` and `SectionItem`, where the concern of fetching and passing data in the right format is separated. 
 
-
-## Modifiers
-Modifiers will be used to express the logic of a block or element, in the same we have used modifiers to define an appearance for a certain state. Answers “What size, theme?”
-
-## Blocks 
-Blocks are functional independent components that are meant to be reused. Should answer the “What is it?” question.  This would be equivalent to the class in HTML blocks. Using modifiers, the state of blocks can be set or removed. 
-
-
-## Elements 
-Elements are the composite part of the block that cannot be used separately from the block.  It answers the question “What is this?” 
-
-### Questions to consider
-- “Is this a block or an element?” 
-
-**Create a block**
-If section of code can be resused and does not depends on other page components. 
-
-**Create an element **
-If section of code cannot be used separately without the block (parent entity).
 
 
 
