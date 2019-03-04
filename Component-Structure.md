@@ -5,10 +5,10 @@
 - BEM naming convention + CSS/SCSS styling. We are using the concept of DOM elements to describe the functionality and behaviors of the component. 
 
 **What we want to solve** 
-- How do we make components reusable without adding complexity into current components? 
+- How do we make components reusable and DRY without adding complexity into current components? 
+-  How can we logically structure our files to avoid bloat (compare to current directory structure) such that related components follow a single responsibility.  
 - Best practice to handle class specificity as classes become bloated and often have to overwrite global styles. 
 - Naming convention is unclear. Class naming is often subjective between developers and requires a strict level of team adaptation and subject to interpretation.  
-- How can we keep our code DRY without adding extra layers of complexity? 
 
 In a BEM project, the team operates in terms of blocks, elements, and modifiers as a BEM Tree.  
 
@@ -73,7 +73,8 @@ Here, a component somewhere in an application is responsible for fetching data f
 Our component cares about two things: managing and fetching data, in addition to styling. (breaks Single Responsibility Principle)
 
 # Solution
-- BEM Javascript component approach with an OOP approach. We have the ability to avoid describing a class in DOM elements, rather we can utilize an abstraction of the a tree of **components**.
+- BEM Javascript component approach with an OOP approach. We have the ability to avoid describing a class in DOM elements, rather we can utilize an abstraction of the a tree of **components**. 
+> "A component should do one thing, and do it well" 
 
 # Best Practices
 - Small, focused components
@@ -95,7 +96,7 @@ class SectionContainer extends Component {
   render() {
     return (
       <Section>
-        {this.state.items.map(e => (
+        {this.state.items.map(item => (
           <SectionItem item={item}/>
         ))};
       </Section>
@@ -105,9 +106,11 @@ class SectionContainer extends Component {
 ``` 
 We've now separated the logic between managing and fetching data where our component now cares about data fetching, and now have a smaller components of `Section` and `SectionItem`, where the concern of fetching and passing data in the right format is separated. 
 
+### Organizing our project with a modular approach 
+- The next problem is how to organize a project structure 
 
 
-
+### Theme Provider 
 
 
 
