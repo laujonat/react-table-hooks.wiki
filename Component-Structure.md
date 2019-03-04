@@ -1,0 +1,150 @@
+# Component approach 
+
+**Current:** BEM naming convention + CSS/SCSS styling. We are using the concept of DOM elements to describe the functionality and behaviors of the component. 
+
+**Problem:** How do we make components reusable without adding complexity into current components? We have encountered a problem handling class specificity when manually defining class names. Class naming is often subjective between developers and requires a strict level of team adaptation and subject to interpretation.  This often leads to code that is not DRY and the markup becomes bloated. 
+
+**Solution:** BEM Javascript component approach with an OOP approach. 
+
+In a BEM project, the team operates in terms of blocks, elements, and modifiers as a BEM Tree.  Now, we have the ability to avoid describing a class in DOM elements, rather we can utilize an abstraction of the a tree of components.
+
+# Best Practices
+- Small, focused components
+- Use container components 
+
+Take the following example for our we are currently handling styling:
+```js
+    // BEM approach 
+    <Button className="btn"></Button>
+    <Button className="btn btn-primary"></Button>
+```
+In the above example, when you want to use the button you'd define the classname for both a button as well as a "primary" button, which may have styling to convey more importance. 
+
+But with components, we don't need these BEM classnames. These are **implementation details**, specific to the class names of the `Button` component.  
+
+*Note*: In order to use the button component, I would also have the use the button class. Having to extract the classname is redundant, as we already have the encapsulating component. 
+
+Here is a common approach in React working with a component that deals with Api fetching using BEM classnames. 
+```js
+class SectionContainer extends Component {
+
+  componentDidMount() {
+    fetch('api/endpoint')
+      .then(res => {
+        this.setState({items: res.items})
+      });
+  }
+
+  render() {
+    return (
+      <div className="section">
+        {this.state.items.map(e => (
+          <div className="section__item item">{item}></div>
+        ))};
+      </div>
+    )
+  }
+}
+``` 
+Here, a component somewhere in an application is responsible for fetching data from some API, then renders the items from the API.  
+
+Our component cares about two things: managing and fetching data, in addition to styling. (breaks Single Responsibility Principle)
+
+To avoid such implementation details, a container and component approach has brought in the use of `Styled Components`.  A common practice is to have a component such as the following: 
+
+Here is a component example: 
+```js
+class SectionContainer extends Component {
+
+  componentDidMount() {
+    fetch('api/endpoint')
+      .then(res => {
+        this.setState({items: res.items})
+      });
+  }
+
+  render() {
+    return (
+      <Section>
+        {this.state.items.map(e => (
+          <SectionItem item={item}/>
+        ))};
+      </Section>
+    )
+  }
+}
+``` 
+We've now separated the logic between managing and fetching data where our component now cares about data fetching, and now have a smaller components of `Section` and `SectionItem`, where the concern of fetching and passing data in the right format is separated. 
+
+
+## Modifiers
+Modifiers will be used to express the logic of a block or element, in the same we have used modifiers to define an appearance for a certain state. Answers “What size, theme?”
+
+## Blocks 
+Blocks are functional independent components that are meant to be reused. Should answer the “What is it?” question.  This would be equivalent to the class in HTML blocks. Using modifiers, the state of blocks can be set or removed. 
+
+
+## Elements 
+Elements are the composite part of the block that cannot be used separately from the block.  It answers the question “What is this?” 
+
+### Questions to consider
+- “Is this a block or an element?” 
+
+**Create a block**
+If section of code can be resused and does not depends on other page components. 
+
+**Create an element **
+If section of code cannot be used separately without the block (parent entity).
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+References
+
+https://en.bem.info/methodology/js/
+https://en.bem.info/methodology/js/#oop-principles-in-javascript-for-bem
+https://en.bem.info/methodology/block-modification/
+https://tech.decisiv.com/structuring-our-styled-components-part-i-2bf21fa64b28
+https://www.smashingmagazine.com/2018/06/bem-for-beginners/
+https://github.com/laujonat/reactomikit
+https://medium.com/fed-or-dead/battling-bem-5-common-problems-and-how-to-avoid-them-5bbd23dee319
+
